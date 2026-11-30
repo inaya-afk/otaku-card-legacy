@@ -1,6 +1,6 @@
-const CACHE = 'ocl-beta-shell-015';
+const CACHE = 'ocl-beta-shell-0151';
 const SHELL = ['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
-self.addEventListener('install', event => {event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)));});
+self.addEventListener('install', event => {event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL.map(path=>new Request(path,{cache:"reload"})))));});
 self.addEventListener('activate', event => {event.waitUntil((async()=>{for(const key of await caches.keys()) if(key.startsWith('ocl-beta-shell-') && key!==CACHE) await caches.delete(key); await self.clients.claim();})());});
 self.addEventListener('fetch', event => {
  const req=event.request;
